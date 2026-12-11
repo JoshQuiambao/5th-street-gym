@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5th Street Gym | Miami Beach Boxing, Muay Thai & BJJ</title>
+<meta name="description" content="Boxing, Muay Thai and BJJ at 615 5th Street, Miami Beach. Est. 1950. First month free.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#EFEAE0;--ink:#0C0C0C;--red:#E8321E;--mid:#6b675f;--line:#cfc8b9;--card:#f7f3ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bone);color:var(--ink);font-family:'Archivo',sans-serif;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:200;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 32px;mix-blend-mode:normal;background:rgba(239,234,224,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.03em;text-decoration:none}
+.logo b{color:var(--red)}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--mid)}
+nav a:hover{color:var(--ink)}
+.pill{background:var(--ink);color:var(--bone);padding:11px 20px;border-radius:99px;text-decoration:none;transition:.2s}
+.pill:hover{background:var(--red)}
+/* hero */
+.hero{padding:130px 32px 40px;max-width:1360px;margin:auto}
+.hero h1{font-weight:900;font-size:clamp(56px,13.5vw,210px);line-height:.82;letter-spacing:-.055em;text-transform:uppercase}
+.hero h1 .serif{text-transform:none;color:var(--red);letter-spacing:-.03em;font-size:.92em}
+.hero-row{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;margin-top:40px;align-items:end}
+.hero-row p{font-size:19px;max-width:520px}
+.hero-row p b{background:var(--ink);color:var(--bone);padding:0 6px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:16px 28px;border-radius:99px;font-weight:800;text-decoration:none;border:2px solid var(--ink);transition:.2s;cursor:pointer;font-family:inherit;font-size:15px}
+.btn.fill{background:var(--red);border-color:var(--red);color:#fff}
+.btn.fill:hover{background:var(--ink);border-color:var(--ink)}
+.btn.out:hover{background:var(--ink);color:var(--bone)}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ph{position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#d9d2c2,#d9d2c2 10px,#e2dccd 10px,#e2dccd 20px);border-radius:6px}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ph:hover img{transform:scale(1.06)}
+.ph .lbl{position:absolute;left:8px;bottom:8px;background:var(--bone);padding:3px 8px;border-radius:99px}
+.collage .ph{aspect-ratio:3/4}
+.collage .ph:nth-child(2){margin-top:30px}
+.collage .ph:nth-child(3){margin-top:-20px}
+/* marquee */
+.marq{margin-top:60px;background:var(--ink);color:var(--bone);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);width:104%;margin-left:-2%}
+.marq-t{display:flex;width:max-content;animation:m 30s linear infinite}
+.marq span{font-weight:900;font-size:26px;text-transform:uppercase;padding:0 26px;white-space:nowrap;letter-spacing:-.02em}
+.marq span i{color:var(--red);font-style:normal}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:110px 32px;max-width:1360px;margin:auto}
+.eyebrow{color:var(--red);margin-bottom:14px}
+h2{font-weight:900;font-size:clamp(40px,7vw,96px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase;margin-bottom:28px}
+h2 .serif{text-transform:none;color:var(--red)}
+.fade{opacity:0;transform:translateY(24px);transition:.7s}
+.fade.in{opacity:1;transform:none}
+html:not(.js) .fade{opacity:1;transform:none}
+/* today */
+.today{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:start}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.day{border:1.5px solid var(--ink);background:transparent;padding:8px 14px;border-radius:99px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+.day.on{background:var(--ink);color:var(--bone)}
+.day.now{border-color:var(--red);color:var(--red)}
+.day.on.now{background:var(--red);color:#fff}
+.row{display:grid;grid-template-columns:100px 1fr auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.row .t{font-family:'JetBrains Mono',monospace;font-weight:700}
+.row .n{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.row .n small{display:block;font-weight:400;font-size:13px;color:var(--mid);letter-spacing:0}
+.row.next{background:var(--ink);color:var(--bone);padding:20px 16px;border-radius:10px;border:none}
+.row.next small{color:#bdb7a8}
+.row.done{opacity:.35}
+.chip{border:1px solid currentColor;border-radius:99px;padding:4px 10px}
+.row.next .chip{background:var(--red);border-color:var(--red);color:#fff}
+.clock{margin-bottom:10px;color:var(--mid)}
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prog{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:30px;display:flex;flex-direction:column;min-height:380px;transition:.25s}
+.prog:hover{background:var(--ink);color:var(--bone);transform:rotate(-1deg) translateY(-4px)}
+.prog .num{font-weight:900;font-size:90px;line-height:.8;letter-spacing:-.06em;color:var(--red)}
+.prog h3{font-weight:900;font-size:36px;letter-spacing:-.03em;text-transform:uppercase;margin:auto 0 8px}
+.prog p{font-size:15px;opacity:.85}
+.prog .mono{margin-top:14px;padding-top:14px;border-top:1px solid currentColor;opacity:.8}
+/* gallery */
+.gal-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{border:1.5px solid var(--ink);background:transparent;padding:8px 14px;border-radius:99px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+.filters button.on{background:var(--ink);color:var(--bone)}
+.masonry{columns:4;column-gap:12px}
+.masonry .ph{break-inside:avoid;margin-bottom:12px;cursor:zoom-in;min-height:180px}
+.masonry .ph:nth-child(3n+1){aspect-ratio:3/4}
+.masonry .ph:nth-child(3n+2){aspect-ratio:1/1}
+.masonry .ph:nth-child(3n){aspect-ratio:4/5}
+.ig{display:inline-block;margin-top:6px}
+.lb{position:fixed;inset:0;background:rgba(12,12,12,.94);z-index:300;display:none;align-items:center;justify-content:center;padding:30px}
+.lb.on{display:flex}
+.lb img{max-height:88vh;max-width:92vw;border-radius:8px}
+.lb button{position:absolute;top:18px;right:22px;background:none;border:none;color:#fff;font-size:34px;cursor:pointer}
+/* coaches */
+.coach{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.c{border-top:3px solid var(--ink);padding-top:16px}
+.c h4{font-weight:900;font-size:24px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.c .mono{color:var(--red);margin:6px 0 10px}
+.c p{font-size:14.5px;color:var(--mid)}
+.big{font-size:clamp(22px,3vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.15;max-width:900px}
+.big em{font-family:'Instrument Serif',serif;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;border-top:1.5px solid var(--ink)}
+.stat{padding:22px 0;border-right:1px solid var(--line);padding-left:20px}
+.stat:first-child{padding-left:0}.stat:last-child{border:none}
+.stat b{font-weight:900;font-size:clamp(40px,6vw,80px);letter-spacing:-.05em;line-height:1;display:block}
+/* join */
+.join{background:var(--ink);color:var(--bone);border-radius:24px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:1296px;margin:0 auto}
+.join h2 .serif{color:var(--red)}
+form{display:flex;flex-direction:column;gap:12px}
+input[type=text],input[type=tel],select{background:transparent;border:1.5px solid #4a4741;color:var(--bone);padding:16px;border-radius:10px;font:inherit;font-size:16px;width:100%}
+select option{color:#000}
+input:focus,select:focus{outline:none;border-color:var(--red)}
+label.c2{display:flex;gap:10px;font-size:12.5px;color:#a9a396;line-height:1.4}
+label.c2 input{margin-top:3px;accent-color:var(--red)}
+.hp{position:absolute;left:-9999px}
+.msg{min-height:22px;font-size:14px}
+.code{display:inline-block;border:1.5px dashed var(--red);color:var(--red);padding:8px 14px;margin:6px 0 18px;font-weight:700}
+.fine{font-size:13px;color:#a9a396;margin-top:14px}
+/* footer */
+footer{padding:80px 32px 40px;max-width:1360px;margin:auto}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.map{height:300px;border-radius:14px;overflow:hidden;border:1.5px solid var(--ink)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.1)}
+.fb{display:flex;justify-content:space-between;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mid);font-size:13px;flex-wrap:wrap;gap:10px}
+.mbar{display:none}
+@media(max-width:960px){
+ header{padding:12px 18px}nav{display:none}
+ .hero{padding:100px 18px 20px}.hero-row,.today,.fgrid,.join{grid-template-columns:1fr}
+ section{padding:70px 18px}.progs,.coach{grid-template-columns:1fr 1fr}
+ .masonry{columns:2}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:none}
+ .join{padding:30px 20px;border-radius:16px;margin:0 12px}
+ footer{padding:60px 18px 100px}
+ .mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:150;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bone);border-top:1px solid var(--line)}
+ .mbar a{flex:1;text-align:center;padding:13px;border-radius:99px;font-weight:800;text-decoration:none;background:var(--red);color:#fff}
+ .mbar a+a{background:var(--ink)}
+}
+@media(max-width:560px){.progs,.coach{grid-template-columns:1fr}.row{grid-template-columns:78px 1fr}.row .chip{grid-column:2;justify-self:start}.collage{gap:6px}}
+@media(prefers-reduced-motion:reduce){.marq-t{animation:none}.fade{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">5TH ST<b>.</b></a>
+  <nav class="mono"><a href="#today">Schedule</a><a href="#programs">Programs</a><a href="#gallery">Gallery</a><a href="#coaches">Coaches</a></nav>
+  <a class="pill mono" href="#join">Free month</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="mono eyebrow">615 5th Street · Miami Beach · Est. 1950</div>
+  <h1>Hit<br>the <span class="serif">real</span><br>thing.</h1>
+  <div class="hero-row">
+    <div>
+      <p>Boxing, Muay Thai and BJJ in the gym where legends trained. <b>First month free</b>, plus gloves and a rashguard. Fifteen people a class, max.</p>
+      <div class="cta"><a class="btn fill" href="#join">Claim free month</a><a class="btn out" href="#today">See today's classes</a></div>
+    </div>
+    <div class="collage" id="heroPhotos"></div>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="marq-t" id="marq"></div></div>
+</div>
+
+<section id="today">
+  <div class="mono eyebrow">01 / Schedule</div>
+  <h2>On the floor <span class="serif">today.</span></h2>
+  <div class="today">
+    <div class="fade">
+      <p class="big">36 classes a week. <em>Pick a day,</em> pick a discipline, show up.</p>
+      <p style="margin-top:18px;color:var(--mid)">Times are Miami Beach time and update live. The gym confirms availability when you book.</p>
+    </div>
+    <div class="fade">
+      <div class="clock mono" id="clock"></div>
+      <div class="days" id="days"></div>
+      <div id="list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="mono eyebrow">02 / Training</div>
+  <h2>Three ways <span class="serif">to fight.</span></h2>
+  <div class="progs">
+    <div class="prog fade"><div class="num">01</div><h3>Boxing</h3><p>Footwork, hands, bag and pad rounds. Learn a clean one-two and how to move.</p><div class="mono">9:30AM Mon-Sat · 6:30PM Mon-Thu</div></div>
+    <div class="prog fade"><div class="num">02</div><h3>Muay Thai</h3><p>Kicks, knees and clinch from a balanced stance. Pad rounds for timing and conditioning.</p><div class="mono">7:15PM Mon-Thu</div></div>
+    <div class="prog fade"><div class="num">03</div><h3>Fightsports BJJ</h3><p>Positions, escapes and controlled rounds. Gi and no-gi, technique first.</p><div class="mono">AM + PM · Sat · Fri open mat</div></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="gal-head">
+    <div><div class="mono eyebrow">03 / Inside the gym</div><h2>The <span class="serif">gallery.</span></h2></div>
+    <a class="mono ig" href="https://www.instagram.com/5thstreetfightsports/" target="_blank" rel="noopener">More on Instagram →</a>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="masonry" id="masonry"></div>
+</section>
+
+<section id="coaches">
+  <div class="mono eyebrow">04 / Coaches</div>
+  <h2>Corner <span class="serif">people.</span></h2>
+  <p class="big fade">Ali trained here. The gym opened in 1950 and came back in 2010 under Dino Spencer. <em>But the coaching is why you stay.</em></p>
+  <div class="coach">
+    <div class="c fade"><h4>Dino Spencer</h4><div class="mono">Head coach · Boxing</div><p>Trained Adriana Lima and has cornered world title fights.</p></div>
+    <div class="c fade"><h4>Tony Christodoulou</h4><div class="mono">Muay Thai · MMA</div><p>UFC veteran who has cornered in UFC, Bellator and Muay Thai world title fights.</p></div>
+    <div class="c fade"><h4>Luke Rogers</h4><div class="mono">Muay Thai</div><p>Amateur Muay Thai champion.</p></div>
+    <div class="c fade"><h4>Prof. Ronaldo</h4><div class="mono">BJJ</div><p>Coral belt and Carlson Gracie Jr.'s first black belt.</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b data-n="36">36</b><span class="mono">Classes / week</span></div>
+    <div class="stat"><b data-n="15">15</b><span class="mono">Max per class</span></div>
+    <div class="stat"><b>1950</b><span class="mono">Founded</span></div>
+    <div class="stat"><b style="color:var(--red)">$0</b><span class="mono">First month</span></div>
+  </div>
+</section>
+
+<section id="join" style="padding-top:40px">
+  <div class="join">
+    <div>
+      <div class="mono eyebrow">05 / Join</div>
+      <h2>Free month. <span class="serif">No catch.</span></h2>
+      <div class="code mono">Code ALI-NEWYEAR</div>
+      <p>Free first month on Boxing, Muay Thai, BJJ or all three. Free gloves and a rashguard when you join.</p>
+      <p class="fine">Card required to hold your spot. Charged on day 31 at the normal rate. Two-month minimum, then cancel with 7 days' notice, no fee.</p>
+    </div>
+    <form id="lead" novalidate>
+      <input type="text" name="name" placeholder="Your name" required autocomplete="name">
+      <input type="tel" name="phone" placeholder="Mobile number" required autocomplete="tel">
+      <select name="program"><option>Boxing</option><option>Muay Thai</option><option>BJJ</option><option>All three</option></select>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+      <label class="c2"><input type="checkbox" name="consent"> I agree to receive texts from 5th Street Gym about my free month. Msg and data rates may apply. Reply STOP to opt out.</label>
+      <button class="btn fill" type="submit">Claim my free month</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <div class="logo" style="font-size:34px">5TH ST<b>.</b>GYM</div>
+      <p style="margin:14px 0">615 5th Street, Miami Beach, FL 33139<br>Parking on site.</p>
+      <p><a href="tel:+14245358771" class="mono">(424) 535-8771</a></p>
+      <p style="margin-top:8px"><a class="mono" href="https://www.instagram.com/5thstreetfightsports/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <div class="map"><iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=615+5th+Street,+Miami+Beach,+FL+33139&output=embed"></iframe></div>
+  </div>
+  <div class="fb"><span>© 2026 5th Street Gym</span><span><a href="https://5thstreetfightsports.com/privacy-policy-4378">Privacy</a> · <a href="https://5thstreetfightsports.com/terms-and-services-page">Terms</a></span></div>
+</footer>
+<div class="mbar"><a href="#join">Free month</a><a href="tel:+14245358771">Call</a></div>
+<div class="lb" id="lb"><button aria-label="Close">×</button><img alt=""></div>
+
+<script>
+/* ===== CONFIG: edit these ===== */
+var CONFIG = {
+  endpoint: '',            // paste your Cloudflare Worker URL here (see worker.js)
+  smsFallback: '+14245358771'
+};
+
+/* ---------- schedule (0=Sun) ---------- */
+var CL=[
+ {n:'Competitive Boxing',s:'Invite only',d:[1,2,3,4,5],t:'08:30'},
+ {n:'Boxing',s:'All levels',d:[1,2,3,4,5,6],t:'09:30'},
+ {n:'Boxing',s:'All levels',d:[1,2,3,4],t:'18:30'},
+ {n:'Muay Thai',s:'Kicks, knees, clinch',d:[1,2,3,4],t:'19:15'},
+ {n:'Fightsports BJJ',s:'Gi and no-gi',d:[1,3,5],t:'06:30'},
+ {n:'Fightsports BJJ',s:'Gi and no-gi',d:[1,2,3,4],t:'18:30'},
+ {n:'Fightsports BJJ',s:'Gi and no-gi',d:[2,4],t:'19:30'},
+ {n:'Striking BJJ',s:'Striking meets grappling',d:[2,4],t:'17:45'},
+ {n:'BJJ Gi / No-Gi',s:'Saturday session',d:[6],t:'08:00'},
+ {n:'Open Mat',s:'Friday night rolls',d:[5],t:'18:30'}
+];
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function mins(t){var p=t.split(':');return +p[0]*60+ +p[1]}
+function fmt(m){var h=Math.floor(m/60),mm=m%60,a=h>=12?'PM':'AM';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+a}
+function et(){var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
+ var h=+o.hour;if(h===24)h=0;return{day:DN.indexOf(o.weekday),m:h*60+ +o.minute}}
+var sel=null;
+function drawDays(n){var el=document.getElementById('days');el.innerHTML='';
+ DN.forEach(function(d,i){var b=document.createElement('button');b.className='day'+(i===sel?' on':'')+(i===n.day?' now':'');b.textContent=d;b.onclick=function(){sel=i;drawDays(et());drawList()};el.appendChild(b)})}
+function drawList(){var n=et(),list=document.getElementById('list'),today=sel===n.day;
+ var items=CL.filter(function(c){return c.d.indexOf(sel)>-1}).sort(function(a,b){return mins(a.t)-mins(b.t)});
+ var nx=-1;if(today){for(var i=0;i<items.length;i++){if(mins(items[i].t)>n.m){nx=i;break}}}
+ list.innerHTML=items.length?'':'<div class="row"><div></div><div class="n">Rest day</div></div>';
+ items.forEach(function(c,i){var cls='row',chip='';
+  if(today&&mins(c.t)<=n.m){cls+=' done';chip='Done'}
+  else if(i===nx){cls+=' next';var d=mins(c.t)-n.m;chip='Next · '+(d>=60?Math.floor(d/60)+'h '+d%60+'m':d+' min')}
+  var r=document.createElement('div');r.className=cls;
+  r.innerHTML='<div class="t"></div><div class="n"></div><div class="chip mono"></div>';
+  r.children[0].textContent=fmt(mins(c.t));
+  r.children[1].textContent=c.n;var s=document.createElement('small');s.textContent=c.s;r.children[1].appendChild(s);
+  if(chip)r.children[2].textContent=chip;else r.children[2].remove();
+  list.appendChild(r)})}
+function tick(){var n=et();if(sel===null)sel=n.day;document.getElementById('clock').textContent='Miami Beach · '+DN[n.day]+' '+fmt(n.m);drawDays(n);drawList()}
+tick();setInterval(tick,30000);
+
+/* ---------- marquee ---------- */
+(function(){var w=['Boxing','Muay Thai','BJJ','Open mat','First month free','Est. 1950','Miami Beach'],h='';
+ for(var k=0;k<2;k++)w.forEach(function(x){h+='<span>'+x+' <i>/</i></span>'});
+ document.getElementById('marq').innerHTML=h+h})();
+
+/* ---------- photos from photos.json ---------- */
+function phEl(p,i){var d=document.createElement('div');d.className='ph';d.dataset.tag=p.tag||'';
+ var im=new Image();im.loading='lazy';im.alt=p.alt||'5th Street Gym';im.src=p.src;
+ im.onerror=function(){im.remove()};d.appendChild(im);
+ if(p.tag){var l=document.createElement('span');l.className='lbl mono';l.textContent=p.tag;d.appendChild(l)}
+ return d}
+function initPhotos(list){
+ var hero=document.getElementById('heroPhotos');
+ list.slice(0,3).forEach(function(p,i){hero.appendChild(phEl(p,i))});
+ var m=document.getElementById('masonry');
+ list.forEach(function(p,i){var e=phEl(p,i);e.onclick=function(){var im=e.querySelector('img');if(!im)return;var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on')};m.appendChild(e)});
+ var tags=['All'];list.forEach(function(p){if(p.tag&&tags.indexOf(p.tag)<0)tags.push(p.tag)});
+ var f=document.getElementById('filters');
+ tags.forEach(function(t){var b=document.createElement('button');b.textContent=t;if(t==='All')b.className='on';
+  b.onclick=function(){f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+   m.querySelectorAll('.ph').forEach(function(e){e.style.display=(t==='All'||e.dataset.tag===t)?'':'none'})};f.appendChild(b)})}
+fetch('photos.json').then(function(r){return r.json()}).then(initPhotos).catch(function(){initPhotos([])});
+var lb=document.getElementById('lb');lb.onclick=function(){lb.classList.remove('on')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+
+/* ---------- reveal + counters ---------- */
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ document.querySelectorAll('.fade').forEach(function(e){io.observe(e)});
+}else document.querySelectorAll('.fade').forEach(function(e){e.classList.add('in')});
+
+/* ---------- lead form -> Worker ---------- */
+document.getElementById('lead').addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target,msg=document.getElementById('msg');
+ var d={name:f.name.value,phone:f.phone.value,program:f.program.value,consent:f.consent.checked,website:f.website.value};
+ if(d.name.trim().length<2||d.phone.replace(/\D/g,'').length<10){msg.textContent='Add your name and a valid number.';return}
+ if(!d.consent){msg.textContent='Please tick the text-message consent box.';return}
+ if(!CONFIG.endpoint){location.href='sms:'+CONFIG.smsFallback+'?body='+encodeURIComponent('Hi, I want my free month. Name: '+d.name+', interest: '+d.program+', code ALI-NEWYEAR');return}
+ msg.textContent='Sending...';
+ fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+  .then(function(r){return r.json()}).then(function(j){if(j.ok){f.reset();msg.textContent="You're in. We'll text you shortly."}else msg.textContent='Something is off: '+(j.error||'try again')})
+  .catch(function(){msg.textContent='Network issue. Call (424) 535-8771.'})});
+</script>
+</body>
+</html>
